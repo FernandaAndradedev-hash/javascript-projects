@@ -1,4 +1,3 @@
-
 // SELEÇÃO DOS ELEMENTOS HTML
 
 const result = document.getElementById('result');
@@ -73,7 +72,8 @@ function calcular() {
             break;
 
         case '%':
-            resultado = num1 % num2;
+            // Calcula a porcentagem de num1 baseada em num2 (ex: 200 * 10 / 100 = 20)
+            resultado = (num1 * num2) / 100;
             break;
 
         default:
@@ -107,7 +107,6 @@ function adicionarNumero(valor) {
 
 // DEFINIR OPERADOR
 function definirOperador(op) {
-
     // Permite número negativo inicial
     if (
         numeroAtual === '' &&
@@ -142,14 +141,14 @@ function definirOperador(op) {
 // BOTÕES NUMÉRICOS
 for (const button of numbers) {
     button.addEventListener('click', () => {
-        adicionarNumero(button.innerText);
+        adicionarNumero(button.innerText.trim());
     });
 }
 
 // BOTÕES OPERADORES
 for (const button of operators) {
     button.addEventListener('click', () => {
-        definirOperador(button.innerText);
+        definirOperador(button.innerText.trim());
     });
 }
 
@@ -158,7 +157,6 @@ equal.addEventListener('click', calcular);
 
 // LIMPAR
 clear.addEventListener('click', () => {
-
     numeroAtual = '';
     numeroAnterior = '';
     operadorAtual = '';
@@ -169,7 +167,6 @@ clear.addEventListener('click', () => {
 
 // BACKSPACE
 backspace.addEventListener('click', () => {
-
     if (resultadoExibido) {
         numeroAtual = '';
         resultadoExibido = false;
@@ -182,7 +179,6 @@ backspace.addEventListener('click', () => {
 
 // TECLADO
 document.addEventListener('keydown', (event) => {
-
     const tecla = event.key;
 
     // Números
@@ -191,8 +187,8 @@ document.addEventListener('keydown', (event) => {
         return;
     }
 
-    // Decimal
-    if (tecla === '.') {
+    // Decimal (aceita ponto ou vírgula do teclado numérico)
+    if (tecla === '.' || tecla === ',') {
         adicionarNumero('.');
         return;
     }
@@ -205,7 +201,6 @@ document.addEventListener('keydown', (event) => {
         tecla === '/' ||
         tecla === '%'
     ) {
-
         const operador =
             tecla === '*'
                 ? '×'
@@ -219,6 +214,7 @@ document.addEventListener('keydown', (event) => {
 
     // Enter
     if (tecla === 'Enter' || tecla === '=') {
+        event.preventDefault();
         calcular();
         return;
     }
